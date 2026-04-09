@@ -73,7 +73,7 @@ export const missionStages = [
     id: 'splashdown',
     label: 'Splashdown',
     range: [0.97, 1],
-    title: 'Pacific recovery',
-    description: 'Parachutes bloom, the capsule settles into the ocean, and the mission closes in calm water.',
+    title: 'Astronauts return to Earth',
+    description: 'Parachutes bloom, Orion splashes down in the Pacific, and the Artemis II crew safely returns to Earth.',
   },
 ];

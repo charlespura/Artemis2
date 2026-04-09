@@ -1,10 +1,9 @@
 import { Canvas } from '@react-three/fiber';
-import { ScrollControls } from '@react-three/drei';
 import { Suspense } from 'react';
 import { SceneManager } from './SceneManager';
 import { UIOverlay } from './UIOverlay';
 
-export function ArtemisExperience({ preferences, handlers }) {
+export function ArtemisExperience({ preferences, handlers, missionProgress, isPlaying }) {
   const isReducedDevice = typeof window !== 'undefined' && window.innerWidth < 900;
   const qualityScale = preferences.realisticMode && !isReducedDevice ? 1 : 0.7;
 
@@ -19,12 +18,10 @@ export function ArtemisExperience({ preferences, handlers }) {
         <color attach="background" args={['#02030a']} />
         <fog attach="fog" args={['#02030a', 80, 400]} />
         <Suspense fallback={null}>
-          <ScrollControls pages={11} damping={0.15}>
-            <SceneManager preferences={preferences} />
-            <UIOverlay preferences={preferences} handlers={handlers} />
-          </ScrollControls>
+          <SceneManager preferences={preferences} progress={missionProgress} />
         </Suspense>
       </Canvas>
+      <UIOverlay progress={missionProgress} preferences={preferences} handlers={handlers} isPlaying={isPlaying} />
     </div>
   );
 }

@@ -1,11 +1,9 @@
-import { OrbitControls, PerspectiveCamera, useScroll } from '@react-three/drei';
+import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { clamp } from '../lib/missionMath';
 
-export function CameraController({ preferences }) {
-  const scroll = useScroll();
+export function CameraController({ preferences, progress }) {
   const controlsRef = useRef(null);
   const target = useRef(new THREE.Vector3());
   const { camera } = useThree();
@@ -47,7 +45,6 @@ export function CameraController({ preferences }) {
   );
 
   useFrame((state, delta) => {
-    const progress = clamp(scroll.offset * preferences.timeScale, 0, 1);
     const point = cameraPath.getPointAt(progress);
     const lookAtPoint = lookPath.getPointAt(progress);
     const drift = Math.sin(state.clock.elapsedTime * 0.17) * 0.55;

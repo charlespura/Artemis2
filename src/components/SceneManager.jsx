@@ -1,7 +1,4 @@
-import { Float, Html, Scroll, useScroll } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef, useState } from 'react';
-import * as THREE from 'three';
+import { Float, Html } from '@react-three/drei';
 import { missionStages } from '../data/missionStages';
 import { getActiveStage, stageProgress } from '../lib/missionMath';
 import { CameraController } from './CameraController';
@@ -92,6 +89,10 @@ function MissionScene({ preferences, progress }) {
               <meshStandardMaterial color="#f7f5ef" />
             </mesh>
           </group>
+          <mesh position={[0, -1.85, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[1.6, 3.8, 48]} />
+            <meshBasicMaterial color="#dff5ff" transparent opacity={0.35} />
+          </mesh>
         </>
       )}
 
@@ -129,28 +130,12 @@ function MissionScene({ preferences, progress }) {
   );
 }
 
-export function SceneManager({ preferences }) {
-  const scroll = useScroll();
-  const [progress, setProgress] = useState(0);
-  const progressRef = useRef(0);
-  const lastCommitted = useRef(0);
-
-  useFrame((state) => {
-    const targetProgress = THREE.MathUtils.clamp(scroll.offset, 0, 1);
-    progressRef.current = THREE.MathUtils.damp(progressRef.current, targetProgress, 6, state.clock.getDelta());
-    if (Math.abs(progressRef.current - lastCommitted.current) > 0.0025) {
-      lastCommitted.current = progressRef.current;
-      setProgress(progressRef.current);
-    }
-  });
-
+export function SceneManager({ preferences, progress }) {
   return (
     <>
       <MissionAudio enabled={preferences.audioEnabled} progress={progress} />
-      <CameraController preferences={preferences} />
-      <Scroll>
-        <MissionScene preferences={preferences} progress={progress} />
-      </Scroll>
+      <CameraController preferences={preferences} progress={progress} />
+      <MissionScene preferences={preferences} progress={progress} />
       <PostEffects realisticMode={preferences.realisticMode} />
     </>
   );
