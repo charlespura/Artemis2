@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  base: '/Artemis2/',
   plugins: [react()],
   build: {
     rollupOptions: {
